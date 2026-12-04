@@ -328,13 +328,13 @@ module.exports = [
 <section class="flag flag-2" id="s2">
   <div class="flag-head"><span class="flag-num">2</span><h2>Hard constraints doing the logic's job</h2></div>
   <p>A healthy schedule is driven by relationships — this activity can't start until that one finishes. A fragile one is held together by <em>constraints</em>: manually pinned dates that override the logic. A few are normal. Dozens of "Must Finish On" constraints usually mean the schedule can't actually support its own dates, so someone nailed them in place to make the finish line land where the contract needed it to.</p>
-  <div class="callout"><div class="callout-kicker">HOW ORDO7 CATCHES IT</div><div class="callout-body">The DCMA check counts hard constraints and surfaces the ones masking negative float underneath.</div></div>
+  <div class="callout"><div class="callout-kicker">HOW ORDO7 CATCHES IT</div><div class="callout-body">The DCMA-style check flags activities carrying a mandatory start or finish date (P6 MSO/MEO, on .xer uploads) so you can test each one against the logic it's overriding.</div></div>
 </section>
 
 <section class="flag flag-3" id="s3">
   <div class="flag-head"><span class="flag-num">3</span><h2>Open ends and dangling activities</h2></div>
   <p>Every activity should have something driving it and something depending on it. When activities have no predecessor or no successor — "open ends" — they float free of the network, and a delay to them quietly fails to ripple through to the finish date. A schedule full of open ends will always look like it's on track, because large parts of it aren't connected to the finish at all.</p>
-  <div class="callout"><div class="callout-kicker">HOW ORDO7 CATCHES IT</div><div class="callout-body">Ordo lists every dangling activity and open end so you can ask the contractor to wire them in before approval.</div></div>
+  <div class="callout"><div class="callout-kicker">HOW ORDO7 CATCHES IT</div><div class="callout-body">Ordo flags activities with no logic at either end, and milestones missing a predecessor or a successor, so you can ask the contractor to wire them in before approval.</div></div>
 </section>
 
 <section class="flag flag-4" id="s4">
@@ -346,7 +346,7 @@ module.exports = [
 <section class="flag flag-5" id="s5">
   <div class="flag-head"><span class="flag-num">5</span><h2>A critical path that doesn't make sense</h2></div>
   <p>The critical path is the chain of activities that determines your finish date. Trace it end to end and it should tell a story that matches how the job actually gets built. If the "longest path" runs through landscaping and signage instead of structure and MEP, the logic is wrong somewhere — and the date it's protecting is fiction. You don't need to build the schedule to sanity-check the story it tells.</p>
-  <div class="callout"><div class="callout-kicker">HOW ORDO7 CATCHES IT</div><div class="callout-body">Ordo highlights the true critical path so you can read it end to end in plain English.</div></div>
+  <div class="callout"><div class="callout-kicker">HOW ORDO7 CATCHES IT</div><div class="callout-body">Ordo's critical path view lists every activity at zero or negative float, in date order, so you can read the path end to end and check it tells the right story.</div></div>
 </section>
 
 <section id="s6">
