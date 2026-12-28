@@ -498,6 +498,42 @@ module.exports = [
 `.trim()
   },
   {
+    slug: 'lags-p6-dcma-check-3',
+    title: "Lags in Primavera P6: DCMA Check 3",
+    headline: "A Lag Is Time Nobody Has to Explain",
+    description: "DCMA's third check caps lags at 5% of logic links. What a lag hides, how the lag calendar changes your dates, and how to find every one in a P6 schedule.",
+    category: 'Founder Log',
+    contentHtml: `
+<p class="lead">Third post in this DCMA walkthrough. The last one covered <a href="/blog/leads-negative-lag-p6-dcma-check-2">leads</a>, which DCMA wants at zero. Lags are the positive version of the same number, and DCMA tolerates some of them.</p>
+<h2>What a lag is</h2>
+<p>A lag is waiting time attached to a logic link instead of to an activity. "Pour Slab" links Finish-to-Start to "Frame Walls" with a 7-day lag. The concrete needs time to cure, so framing waits a week after the pour. The date is reasonable. The reason for it isn't written down in the schedule.</p>
+<h2>What DCMA measures</h2>
+<p>DCMA counts the logic links with lags on incomplete tasks, divides by the total number of logic links, and multiplies by 100. The result shouldn't exceed 5%. In a schedule with 400 of those links, that's 20 with a lag.</p>
+<p>The same guidance says lag should not be used to manipulate float or to restrain the schedule. A lag added to push an activity out to a date someone already picked is doing exactly that.</p>
+<h2>What a lag hides</h2>
+<ul>
+<li><strong>The reason.</strong> An activity has a name. A lag is only a number, so a reviewer can't tell cure time from a permit wait from padding.</li>
+<li><strong>The owner.</strong> You can't assign a lag to anyone. If the wait is really a submittal review, somebody owns that review, and the schedule doesn't show who.</li>
+<li><strong>The progress.</strong> You can't status a lag. An activity can be 50% complete or running late. A lag can't.</li>
+</ul>
+<h2>Which calendar is the lag on?</h2>
+<p>P6 lets you choose the calendar used to schedule relationship lag: the predecessor's, the successor's, the project default, or a 24-hour calendar. That setting changes your dates.</p>
+<p>Say the pour finishes on a Friday and the slab needs seven days. Concrete cures through the weekend, so seven calendar days end the following Friday and framing starts Monday. Count the same seven days on a five-day calendar and the wait runs through Tuesday, so framing starts Wednesday. Nobody edited the logic, and the start still moved two workdays.</p>
+<p>Switching to the 24-hour calendar has its own catch. With P6 set to 8 hours per day, a 7-day lag is 56 hours. On a 24-hour calendar, that's used up in under two and a half days.</p>
+<h2>How to find and fix them</h2>
+<ol>
+<li><strong>List them.</strong> In P6, export activity relationships to a spreadsheet and filter the lag column for anything above zero. In an .xer file, the value is <code>lag_hr_cnt</code> in the <code>TASKPRED</code> table, in hours. In Microsoft Project, look for a plus sign in the Predecessors column, such as <code>5FS+7 days</code>.</li>
+<li><strong>Ask what each one stands for.</strong> If the answer is real waiting time, such as curing, a review period or a delivery, make it an activity with a name, a duration and the right calendar.</li>
+<li><strong>Question the ones nobody can explain.</strong> Take the lag out in a copy of the schedule, recalculate, and see what moves before you change the real one.</li>
+<li><strong>Write down the ones you keep.</strong> A note on the activity saves the next reviewer from asking.</li>
+</ol>
+<h2>What Ordo7 checks today</h2>
+<p>Ordo7 doesn't automate a Lags check yet. It doesn't read lag values from your file, so a clean score tells you nothing about how many lags you have. Use the steps above for this one.</p>
+<p>The <a href="/blog/dcma-14-point-check-guide">DCMA 14-point check guide</a> lists which checks Ordo7 automates and which it doesn't. Next in this series: Relationship Types, and why DCMA wants at least 90% of your links to be Finish-to-Start.</p>
+<p>Source for the definition, formula and threshold: <a href="https://mosaicprojects.com.au/PDF-Gen/DCMA-PAM-200-1.pdf" target="_blank" rel="noopener">DCMA-EA PAM 200.1</a>, Section 4.3.</p>
+`.trim()
+  },
+  {
     slug: 'manufacturing-capital-boom-project-controls',
     ogImage: 'https://www.ordo7.pro/brand/manufacturing-capital-boom-project-controls-cover.jpg',
     title: "Manufacturing's Boom Outruns Project Controls",
